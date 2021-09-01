@@ -5,6 +5,6 @@
 * [三大应用场景调研，Webpack 新功能 Module Federation 深入解析](https://developer.aliyun.com/article/755252)
 * [Webpack5 跨应用代码共享 - Module Federation](https://segmentfault.com/a/1190000024449390)
 ## 实现方案
-* [Exposes](./exposes)
-* [Remotes](./remotes)
+* [Remote暴露出模块](./remote)
+* [Host消费Remote](./host)
 * [Shared](./shared)
