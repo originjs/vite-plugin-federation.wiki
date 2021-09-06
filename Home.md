@@ -16,5 +16,5 @@
 * [Remote端暴露模块](./remote)
 * [Host端消费Remote模块](./Host)
 * [Shared共享](./shared)
-* [CSS 样式模块](./Css in Remote)
+* [CSS 样式模块](./css)
 
