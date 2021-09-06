@@ -5,15 +5,7 @@
 
 ### 整体逻辑
 
-```mermaid
-graph LR
-    A(打包编译) -->B(import)
-    B --exclude remote-->C(import Local components)
-    B --include remote-->D(import Remote's RemoteEntry.js)
-    D --import-->E(Remote's componentA)
-    D --import-->F(Remote's componentB)
-    
-```
+![federation](./images/host.png)
 
 ### transform
 

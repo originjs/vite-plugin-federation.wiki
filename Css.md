@@ -6,17 +6,7 @@
 
 ### 整体逻辑
 
-```mermaid
-graph LR
-    A(打包编译) -->B(generateBundle 分析 Sytle 与 js关系)
-
-    B --include remote-->D(改写 remoteEntry.js)
-    D --import-->E(Remote's ComponentA)
-    D --import-->F(Remote's ComponentB)
-    E --link-->G(Style A)
-    F --link-->H(Style B)
-    
-```
+![federation](./images/css.png)
 
 - 在 Hook generateBundle 中分析编译完成的文件中 Style 与 JS 关系
   - build.cssCodeSplit: false 时，Vite 将所有 Style 打包到`style.xxxxxxxx.css`文件中
