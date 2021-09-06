@@ -8,7 +8,7 @@
 
 
 ## 基本概念
-![federation](.\images\federation.png)
+![federation](./images/federation.png)
 - Remote: 远程模块不属于当前构建，在运行时从所谓的容器加载。
 - Host：消费其他 Remote 的本地模块。
 - Shared: 共享模块是指既可重写的又可作为向嵌套容器提供重写的模块。它们通常指向每个构建中的相同模块，例如相同的库。
