@@ -1,4 +1,5 @@
 # Vite Module Federation
+
 ## 背景知识
 * [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
 * [Webpack 5 Module Federation: JavaScript 架构的变革者](https://zhuanlan.zhihu.com/p/120462530)
@@ -13,5 +14,7 @@
 - Shared: 共享模块是指既可重写的又可作为向嵌套容器提供重写的模块。它们通常指向每个构建中的相同模块，例如相同的库。
 ## 实现方案
 * [Remote端暴露模块](./remote)
-* [Host端消费Remote模块](./host)
+* [Host端消费Remote模块](./Host)
 * [Shared共享](./shared)
+* [CSS 样式模块](./Css in Remote)
+
