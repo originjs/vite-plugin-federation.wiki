@@ -108,8 +108,5 @@ async function __rf_fn__import (name) {
 
 
 ## 字段支持
-
-### import：string | false
-
-是否将当前的sharedItem加入shared，加入表示其他服务可以使用该shared，否则只能自己使用，不会对外暴露
+...
 
