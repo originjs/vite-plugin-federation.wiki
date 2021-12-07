@@ -14,16 +14,22 @@
  ]
  ```
 
-`federation` 插件会在 `rollup options` 钩子时读取 `shared` 相关配置，然后将其作为入口文件打包，也就是将会把 `vue`、`vuex` 作为入口文件，类似于下面的配置，`__rf_input` 开头的是根据 `shared` 配置加入的入口文件，
+`federation` 插件会在 `rollup options` 钩子时读取 `shared` 相关配置
 
-r 表示 `rollup`，f 表示 `federation`
+~~然后将其作为入口文件打包，也就是将会把 `vue`、`vuex` 作为入口文件，类似于下面的配置，`__federation_shared_` 开头的是根据 `shared` 配置加入的入口文件~~
+
+现在会使用`this.emitFile()`来添加入口文件，因为`shared`特性依赖于`preserveSignature`属性的配置，该方法可以更改单个`chunk`的配置而不会影响用户的配置
 
 ``` javascript
-input:{
-  index: 'src/index.js',
-  __rf_input__vue: "vue",
-  __rf_input__vuex: "vuex",
-}
+type EmittedChunk = {
+  type: 'chunk';
+  id: string;
+  name?: string;
+  fileName?: string;
+  implicitlyLoadedAfterOneOf?: string[];
+  importer?: string;
+  preserveSignature?: 'strict' | 'allow-extension' | 'exports-only' | false;
+};
 ```
 
 
@@ -80,33 +86,30 @@ if (typeof outputOption.manualChunks === 'function') {
 
 ## 运行阶段
 
- 在 `host` 端会将 `host` 端持有的 `shared` 信息挂载到 `window` 对象上，获取 `remote` 端暴露的组件时，组件会使用会优先查找 `window` 上是否有 `shared` 依赖，如果有，将会使用 `window` 上挂载的 `shared` 库，如果没有，才会使用自己的库。
+例如暴露出的组件A中使用了`vue`
 
-查找的逻辑如下
+``` javascript
+import {h} from 'vue';
+```
 
-```javascript
-//import React from 'react' changed to dynamic import
-let React = (await __rf_fn__import ('react'))['R']
+由于shared特性，它会被federation更改为
 
-async function __rf_fn__import (name) {
-  // global object,It's better to use `globalThis`
-  let __rf_var__global = window || node;
-  const __rf_var__moduleMap = {'react': './__rf_input__react.js'}
-  //if window exists shared module,import
-  if (__rf_var__global.__rf_var__shared?.[name]) {
-    if (!__rf_var__global.__rf_var__shared [name].lib) {
-      __rf_var__global.__rf_var__shared [name].lib = await (__rf_var__global.__rf_var__shared [name].get ())
-    }
-    return __rf_var__global.__rf_var__shared [name].lib;
-  } else {
-    //window dont exists shared module,use mine
-    return import (__rf_var__moduleMap [name])
-  }
+``` javascript
+const vue = __federation_import('vue');
+const {h} = vue
+```
+
+`__federation_import_`是shared倒入的关键方法，他的大致逻辑为
+
+``` javascript
+function __federation_fn_import(depName){
+  // 省略版本判断等
+  return window.depName ? window.depName.get() : import('./vue.js');
 }
 ```
 
+大概流程就是组件使用shared库时，会优先在window上查询，优先使用window上的shared，如果没有才会使用自身的shared。
 
+但是window上的shared来自于哪里呢
 
-## 字段支持
-...
-
+在注册远程组件时，host端会将自身能提供的shared信息提供给remote的init方法(可以在remoteEntry.js文件中找到)，remote将会把这些信息写入全局
