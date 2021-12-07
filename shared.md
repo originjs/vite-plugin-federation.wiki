@@ -108,8 +108,8 @@ function __federation_fn_import(depName){
 }
 ```
 
-大概流程就是组件使用shared库时，会优先在window上查询，优先使用window上的shared，如果没有才会使用自身的shared。
+大概流程就是组件使用`shared`库时，会优先在`window`上查询，优先使用`window`上的`shared`，如果没有才会使用自身的`shared`。
 
-但是window上的shared来自于哪里呢
+但是`window`上的`shared`来自于哪里呢
 
-在注册远程组件时，host端会将自身能提供的shared信息提供给remote的init方法(可以在remoteEntry.js文件中找到)，remote将会把这些信息写入全局
+在注册远程组件时，`host`端会将自身能提供的`shared`信息提供给`remote`的`init`方法(可以在`remoteEntry.js`文件中找到)，`remote`将会把这些信息写入全局
